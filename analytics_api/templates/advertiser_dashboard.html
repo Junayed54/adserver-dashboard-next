@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ advertiser.name }} Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .ctr-badge {
+            font-weight: bold;
+            color: #fff;
+            background-color: #198754;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .zone-table th, .zone-table td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div>
+        <!-- Revive Adserver iFrame Tag - Generated with Revive Adserver v5.5.2 -->
+        <!-- <iframe id='a27e9e32' name='a27e9e32' src='http://localhost/revive/www/delivery/afr.php?zoneid=1&amp;cb=INSERT_RANDOM_NUMBER_HERE' frameborder='0' scrolling='no' width='230' height='154' allow='autoplay'><a href='http://localhost/revive/www/delivery/ck.php?n=a13cbff3&amp;cb=INSERT_RANDOM_NUMBER_HERE' target='_blank'><img src='http://localhost/revive/www/delivery/avw.php?zoneid=1&amp;cb=INSERT_RANDOM_NUMBER_HERE&amp;n=a13cbff3' border='0' alt='' /></a></iframe> -->
+        <!-- Revive Adserver iFrame Tag - Generated with Revive Adserver v5.5.2 -->
+        <!-- <iframe id='a5e125cb' name='a5e125cb' src='http://localhost/revive/www/delivery/afr.php?zoneid=4&amp;cb=INSERT_RANDOM_NUMBER_HERE' frameborder='0' scrolling='no' width='600' height='200' allow='autoplay'><a href='http://localhost/revive/www/delivery/ck.php?n=aed202d3&amp;cb=INSERT_RANDOM_NUMBER_HERE' target='_blank'><img src='http://localhost/revive/www/delivery/avw.php?zoneid=4&amp;cb=INSERT_RANDOM_NUMBER_HERE&amp;n=aed202d3' border='0' alt='' /></a></iframe> -->
+
+    </div>
+    <div class="container py-4">
+        <h2 class="mb-4">{{ advertiser.name }} Overview</h2>
+        <div class="row g-4">
+            <div class="col-md-3"><strong>Campaigns:</strong> {{ advertiser.total_campaigns }}</div>
+            <div class="col-md-3"><strong>Banners:</strong> {{ advertiser.total_banners }}</div>
+            <div class="col-md-3"><strong>Zones:</strong> {{ advertiser.total_zones }}</div>
+            <div class="col-md-3">
+                <strong>CTR:</strong> <span class="ctr-badge">{{ advertiser.ctr }}%</span>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h4>Zone Performance</h4>
+        <table class="table table-bordered zone-table">
+            <thead class="table-dark">
+                <tr>
+                    <th>Zone Name</th>
+                    <th>Banners</th>
+                    <th>Impressions</th>
+                    <th>Clicks</th>
+                    <th>CTR (%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for zone in zones %}
+                <tr>
+                    <td>{{ zone.zone_name }}</td>
+                    <td>{{ zone.total_banners }}</td>
+                    <td>{{ zone.total_impressions }}</td>
+                    <td>{{ zone.total_clicks }}</td>
+                    <td>{{ zone.ctr }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <hr class="my-4">
+
+        <h4>Zone Impressions vs Clicks</h4>
+        <canvas id="zoneChart" height="100"></canvas>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('zoneChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ chart_labels|safe }},
+                datasets: [
+                    {
+                        label: 'Impressions',
+                        data: {{ chart_impressions|safe }},
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                    },
+                    {
+                        label: 'Clicks',
+                        data: {{ chart_clicks|safe }},
+                        backgroundColor: 'rgba(255, 99, 132, 0.6)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
